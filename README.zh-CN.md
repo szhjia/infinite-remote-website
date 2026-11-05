@@ -30,7 +30,7 @@ npm run preview -- --host 127.0.0.1 --port 4323
 
 导航、语言切换、指南、源码说明与真实型号包下载保留。不包含遥控器按键演示、演示面板、麦克风、蓝牙或系统控制集成。
 
-`/zh/` 与 `/en/` 都提供首页、`guide/`、`devices/`、`devices/xiaomi-2-pro/`、`source/`。语言切换保留对应页面，根入口默认中文。未配置公开源码地址时，源码页诚实说明本地交付，不虚构下载或源码外链。
+`/zh/` 与 `/en/` 都提供首页、`guide/`、`devices/`、`devices/xiaomi-2-pro/`、`source/`。语言切换保留对应页面，根入口默认中文。默认源码链接指向 `szhjia/infinite-remote-app`，源码页提供 `v0.0.1` 安装包发布入口。
 
 ## 型号快照
 
@@ -46,7 +46,7 @@ python3 /absolute/path/to/remote-hub/scripts/remote_hub.py export-web --output /
 
 应用预配置 `https://raw.githubusercontent.com/szhjia/infinite-remote-hub/main/catalog.json`，官方公开源提供目录、型号 ZIP 和图片；网站快照与本地 ZIP 导入独立可用。资源发布需明确授权后提交并推送 remote-hub，这里的命令不会自动发布。
 
-可复制 `.env.example`，在实际公开地址确定后配置 `PUBLIC_SITE_URL` 与 `PUBLIC_SOURCE_URL`。未设置则保留本地构建说明，不自动部署。
+默认使用公开 App 仓库地址；`PUBLIC_SOURCE_URL` 可覆盖该地址，`PUBLIC_SITE_URL` 用于实际部署域名的 canonical 链接。构建不会自动部署。
 
 图标许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)，生成图片来源见 [design/asset-source.md](design/asset-source.md)。第三方组件和素材保留其原有许可证。
 
