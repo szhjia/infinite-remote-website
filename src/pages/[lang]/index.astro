@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import VirtualRemote from '../../components/VirtualRemote.astro';
+import { copy, languages, route, type Language } from '../../lib/i18n';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language;
+const t = copy[lang];
+---
+<Layout lang={lang} title={`${t.brand} · ${lang === 'zh' ? '用遥控器操作 Mac' : 'Control your Mac with a remote'}`}>
+    <section class="hero container">
+        <div class="hero-copy">
+            <h1>{t.title.split('\n').map(line => <span>{line}</span>)}</h1>
+            <p class="hero-intro">{t.intro}</p>
+            <div class="actions"><a class="button" href={route(lang, 'guide')}>{t.start}</a></div>
+        </div>
+        <VirtualRemote lang={lang} />
+    </section>
+    <section class="steps-section">
+        <div class="container">
+            <h2>{t.stepsTitle}</h2>
+            <ol class="steps">{t.stepTitles.map((title, index) => <li><h3>{title}</h3><p>{t.stepBodies[index]}</p></li>)}</ol>
+            <p class="platform">{t.platform}</p>
+        </div>
+    </section>
+    <section class="feature-section" id="features">
+        <div class="container">
+            <h2>{t.nextTitle}</h2><p class="section-intro">{t.nextIntro}</p>
+            <div class="features">
+                {t.featureTitles.map((title, index) => <article><h3>{title}</h3><p>{t.featureBodies[index]}</p></article>)}
+            </div>
+        </div>
+    </section>
+    <section class="supported-section">
+        <div class="container supported-inner">
+            <div><h2>{t.supportedTitle}</h2></div>
+            <a class="button secondary" href={route(lang, 'devices')}>{t.devices}</a>
+        </div>
+    </section>
+</Layout>

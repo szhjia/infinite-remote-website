@@ -1,0 +1,15 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import { copy, languages, route, type Language } from '../../../lib/i18n';
+import { models } from '../../../lib/catalog';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language; const zh = lang === 'zh'; const t = copy[lang];
+---
+<Layout lang={lang} title={`${t.devices} · ${t.brand}`} page="devices">
+    <div class="document container">
+        <header class="document-header"><h1>{zh ? '支持的遥控器' : 'Supported remotes'}</h1><p>{t.supportedIntro}</p></header>
+        <div class="device-list">{models.map(model => <article class="device-entry"><div class="device-symbol"><Icon name="device-remote" size={42} /></div><div><h2>{model.name[lang]}</h2><p>{model.summary[lang]}</p><p class="device-meta">Bluetooth · macOS 14+ · {zh ? '独立型号包' : 'Independent model package'}</p></div><a class="text-link" href={route(lang, `devices/${model.id}`)}>{t.inspect}</a></article>)}</div>
+        <section class="prose"><h2>{zh ? '添加设备适配' : 'Add a device adapter'}</h2><p>{zh ? '支持情况由实际适配验证决定，并非所有蓝牙遥控器都能直接使用。remote-hub 提供型号包格式、输入映射规范和测试记录模板，便于添加新设备。' : 'Support requires an actual adapter and hardware validation. Bluetooth alone does not guarantee compatibility. Remote Hub provides the package format, input mapping rules, and a physical-test template for new devices.'}</p><a class="text-link" href={route(lang, 'source')}>{t.source}</a></section>
+    </div>
+</Layout>

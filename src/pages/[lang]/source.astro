@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { copy, languages, type Language } from '../../lib/i18n';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Language; const zh = lang === 'zh'; const t = copy[lang];
+const configuredSource = (import.meta.env.PUBLIC_SOURCE_URL ?? 'https://github.com/szhjia/infinite-remote-app') as string | undefined;
+let sourceURL: string | undefined;
+try { if (configuredSource && new URL(configuredSource).protocol === 'https:') sourceURL = configuredSource; } catch {}
+---
+<Layout lang={lang} title={`${t.source} · ${t.brand}`} page="source">
+    <div class="document container narrow">
+        <header class="document-header"><h1>{zh ? '源码与构建' : 'Source & build'}</h1><p>{zh ? '从源码构建 Infinite Remote，或为遥控器添加适配。' : 'Build Infinite Remote from source or add a remote adapter.'}</p></header>
+        <div class="prose">
+            <section><h2>{zh ? '当前获取方式' : 'Current availability'}</h2>{sourceURL ? <div><a class="button" href="https://github.com/szhjia/infinite-remote-app/releases/tag/v0.0.1">{zh ? '下载 v0.0.1 · macOS' : 'Download v0.0.1 · macOS'}</a> <a class="text-link" href={sourceURL}>{t.seeSource}</a><p>{zh ? '需要 macOS 14+。初始安装包使用本地签名，尚未经过 Apple 公证；下载前请查看 Release 的架构与构建说明。' : 'Requires macOS 14+. The initial build is locally signed and is not Apple-notarized; check the release for architecture and build details.'}</p></div> : <p>{zh ? '暂未提供公开源码链接和应用安装包。以下构建步骤适用于已有源码的开发者。' : 'Public source links and an app installer are not yet available. The build steps below are for developers who already have the source.'}</p>}</section>
+            <section><h2>{zh ? '构建应用' : 'Build the app'}</h2><p>{zh ? '需要 macOS 14+ 和带 Swift 6 的 Xcode 或 Command Line Tools。在应用源码目录中运行下方命令。' : 'Use macOS 14+ and Xcode or Command Line Tools with Swift 6. Run the commands below from the app source directory.'}</p><pre><code>{'swift build\nswift test\n./scripts/build-app.sh\nopen "dist/Infinite Remote.app"'}</code></pre><p>{zh ? '构建脚本生成本机架构的应用。默认临时签名；二进制变化后可能需要重新授权。反复调试时，使用钥匙串中已有的固定开发签名身份：' : 'The script builds for the current Mac architecture. Ad hoc signing may require permissions again after binary changes. For repeated development, use an existing consistent signing identity from your keychain:'}</p><pre><code>{"REMOTEDESK_SIGNING_IDENTITY='Apple Development: Your Identity' ./scripts/build-app.sh"}</code></pre></section>
+            <section><h2>{zh ? '维护适配包' : 'Maintain an adapter'}</h2><p>{zh ? '在 remote-hub 仓库中使用 Python 3.10+，无需安装第三方库。适配规范和实体测试模板随仓库提供。' : 'Use Python 3.10+ in the remote-hub repository. No third-party Python libraries are needed. Adapter guidelines and the hardware test template are included.'}</p><pre><code>{'python3 scripts/remote_hub.py validate\npython3 -m unittest discover -s tests -v\npython3 scripts/remote_hub.py pack --output dist'}</code></pre></section>
+            <section><h2>{zh ? '图标许可' : 'Icon licenses'}</h2><p>{zh ? '功能图标使用 Tabler Icons，GitHub 标志使用 Octicons。两者均采用 MIT 许可。' : 'Interface icons use Tabler Icons, and the GitHub mark uses Octicons. Both are licensed under MIT.'}</p><p><a class="text-link" href="/icons/LICENSE-Tabler.txt">Tabler Icons · MIT</a> · <a class="text-link" href="/icons/LICENSE-Octicons.txt">Octicons · MIT</a></p></section>
+        </div>
+    </div>
+</Layout>

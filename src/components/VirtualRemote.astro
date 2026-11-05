@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import type { Language } from '../lib/i18n';
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const keys = [
+    ['power', 208, 286, 55], ['microphone', 515, 286, 55],
+    ['chevron-up', 366, 478, 52], ['chevron-left', 178, 665, 52],
+    ['circle-dot', 366, 665, 65], ['chevron-right', 554, 665, 52],
+    ['chevron-down', 366, 853, 52], ['chevron-left', 226, 1049, 57],
+    ['plus', 498, 1049, 57], ['home', 226, 1260, 57],
+    ['minus', 498, 1260, 57], ['menu-2', 226, 1473, 57],
+    ['device-tv', 498, 1473, 57],
+] as const;
+---
+<figure class="product-visual">
+    <div class="remote-product">
+        <img class="remote-render" src="/images/virtual-remote-silver.png" width="724" height="2172"
+            alt={lang === 'zh' ? '虚拟遥控器示意图：银色圆角机身、深色方向环及十三个按键。' : 'Virtual remote illustration with a rounded silver body, dark navigation ring, and thirteen buttons.'}
+            fetchpriority="high" decoding="sync" loading="eager" />
+        <div class="remote-markings" aria-hidden="true">
+            {keys.map(([icon, x, y, size]) => <span class="remote-glyph" style={`left:${x / 724 * 100}%;top:${y / 2172 * 100}%;width:${size / 724 * 100}%;aspect-ratio:1`}><Icon name={icon} size={size} /></span>)}
+        </div>
+    </div>
+</figure>
