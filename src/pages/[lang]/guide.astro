@@ -6,7 +6,7 @@ export function getStaticPaths() { return languages.map(lang => ({ params: { lan
 const lang = Astro.params.lang as Language; const zh = lang === 'zh'; const t = copy[lang];
 const sections = zh ? [
     ['安装应用', '下载适用于 Apple 芯片的 DMG，需要 macOS 14 或更高版本。打开 DMG，将无限遥控器拖进「应用程序」再启动。引导可稍后继续，也可从设置重新打开。'],
-    ['添加遥控器型号', '应用不内置真实型号。打开侧栏“遥控器资源库”，从可用订阅源添加型号，或点“导入 ZIP…”直接选择下载的 ZIP，无需先解压，也支持型号文件夹。已安装型号显示在侧栏，离线或未连接时仍可选择。'],
+    ['添加遥控器型号', '应用不内置真实型号。打开侧栏“资源库”，从可用订阅源添加型号，或点“导入 ZIP…”直接选择下载的 ZIP，无需先解压，也支持型号文件夹。已安装型号显示在侧栏，离线或未连接时仍可选择。'],
     ['配对与授权', '在系统设置 → 蓝牙配对对应的遥控器。先开启辅助功能。如果应用仍无法读取按键，引导会提供输入监控授权入口。按系统提示重新打开应用。如果遥控器已连接且检测通过，会直接回到引导最后一步。'],
     ['检查并保存映射', '选择侧栏型号，在工作台查看按键和当前动作。选择单击、双击或长按动作后保存。不能识别的键可先打开信号诊断检查按下、松开，再校准当前键。诊断期间不执行应用自身的动作。'],
     ['配置 ChatGPT 听写', '将 ChatGPT 的听写快捷键设为 F5；如果“点按一次听写”已绑定回车，解除该绑定。聚焦 Codex 输入框后按住语音键，松开等待文字进入。语音键由 ChatGPT 原生接收；应用不采集遥控器自身音频，也不会因松开自动发送。'],
@@ -16,7 +16,7 @@ const sections = zh ? [
     ['从菜单栏恢复窗口', '工作台首次打开后，菜单栏出现无限遥控器图标。工作台和浮动模型都关掉时，仍可从该菜单分别打开。浮动模型左上角的按钮也能打开或关闭工作台。'],
 ] : [
     ['Install the app', 'Download the DMG for an Apple silicon Mac running macOS 14 or later. Open it, drag Infinite Remote to Applications, and launch it. You can defer setup and reopen the guide from Settings.'],
-    ['Add a remote model', 'No real remote models are bundled. Open Remote Library in the sidebar and add a model from a working subscription, or choose Import ZIP to select the downloaded ZIP directly. No extraction is needed; model folders also work. Installed models appear in the sidebar and remain selectable offline or disconnected.'],
+    ['Add a remote model', 'No real remote models are bundled. Open Library in the sidebar and add a model from a working subscription, or choose Import ZIP to select the downloaded ZIP directly. No extraction is needed; model folders also work. Installed models appear in the sidebar and remain selectable offline or disconnected.'],
     ['Pair and allow permissions', 'Pair the remote in System Settings → Bluetooth. Allow Accessibility first. If the app still cannot read button events, setup offers a separate Input Monitoring request. Reopen the app if prompted. With the remote connected and permissions ready, setup returns to the final step.'],
     ['Check and save mappings', 'Select a sidebar model and review each button and action. Choose click, double-click, or hold actions and save. For an unrecognized button, inspect press/release events in diagnostics, then calibrate it. Diagnostics pause the app’s own mapped actions.'],
     ['Set up ChatGPT dictation', 'Set the ChatGPT dictation shortcut to F5. Remove Return from “Press once to dictate” if assigned. Focus a Codex input, hold the voice key, and release to wait for the text. ChatGPT receives the key directly. The app does not capture the remote’s audio, and release does not automatically send text.'],

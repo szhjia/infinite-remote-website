@@ -40,7 +40,7 @@ Both `/zh/` and `/en/` provide the home page, `guide/`, `devices/`, `devices/xia
 python3 /absolute/path/to/remote-hub/scripts/remote_hub.py export-web --output /absolute/path/to/website/public/hub
 ```
 
-The app starts without real remote models. Add Xiaomi through Remote Library or import the downloaded ZIP directly; folder import is also supported. The ZIP contains model resources, not an application installer. Installed models remain available offline. Subscription refresh and model updates are separate actions: a higher release can update an installation only from its original source, while local imports belong to the local source. Updates preserve user mappings, and removing a subscription leaves installed models in place.
+The app starts without real remote models. Add Xiaomi through Library or import the downloaded ZIP directly; folder import is also supported. The ZIP contains model resources, not an application installer. Installed models remain available offline. Subscription refresh and model updates are separate actions: a higher release can update an installation only from its original source, while local imports belong to the local source. Updates preserve user mappings, and removing a subscription leaves installed models in place.
 
 First-launch setup can be skipped, and Settings can reopen it or manage Input Monitoring, Accessibility and subscriptions independently. The interface follows the system language with English fallback.
 

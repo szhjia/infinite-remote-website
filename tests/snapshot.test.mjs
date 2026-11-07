@@ -11,7 +11,7 @@ test('standalone snapshot has bilingual device content and intact downloadable p
     assert.equal(catalog.models.length, 1);
     for (const model of catalog.models) {
         assert.equal(model.id, 'xiaomi-2-pro');
-        assert.equal(model.release, '0.0.1');
+        assert.equal(model.release, '0.0.2');
         assert.equal(model.brand.id, 'xiaomi');
         assert.ok(model.brand.name.en && model.brand.name.zh);
         for (const asset of [model.preview, model.brand.logo]) {
