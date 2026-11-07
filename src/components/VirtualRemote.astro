@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/i18n';
 import Icon from './Icon.astro';
 import type { Language } from '../lib/i18n';
 interface Props { lang: Language }
@@ -15,7 +16,7 @@ const keys = [
 ---
 <figure class="product-visual">
     <div class="remote-product">
-        <img class="remote-render" src="/images/virtual-remote-silver.png" width="724" height="2172"
+        <img class="remote-render" src={sitePath('images/virtual-remote-silver.png')} width="724" height="2172"
             alt={lang === 'zh' ? '虚拟遥控器示意图：银色圆角机身、深色方向环及十三个按键。' : 'Virtual remote illustration with a rounded silver body, dark navigation ring, and thirteen buttons.'}
             fetchpriority="high" decoding="sync" loading="eager" />
         <div class="remote-markings" aria-hidden="true">

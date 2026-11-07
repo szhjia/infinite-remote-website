@@ -1,5 +1,6 @@
 ---
+import { sitePath } from '../lib/i18n';
 interface Props { name: string; size?: number }
 const { name, size = 20 } = Astro.props;
 ---
-<img class="icon" src={`/icons/${name}.svg`} alt="" aria-hidden="true" width={size} height={size} />
+<img class="icon" src={sitePath(`icons/${name}.svg`)} alt="" aria-hidden="true" width={size} height={size} />

@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import VirtualRemote from '../../components/VirtualRemote.astro';
 import { copy, languages, route, type Language } from '../../lib/i18n';
+import { appVersion, dmgURL } from '../../lib/release';
 export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Language;
 const t = copy[lang];
@@ -11,7 +12,11 @@ const t = copy[lang];
         <div class="hero-copy">
             <h1>{t.title.split('\n').map(line => <span>{line}</span>)}</h1>
             <p class="hero-intro">{t.intro}</p>
-            <div class="actions"><a class="button" href={route(lang, 'guide')}>{t.start}</a></div>
+            <div class="actions">
+                <a class="button" href={dmgURL}>{t.download}</a>
+                <a class="text-link" href={route(lang, 'guide')}>{t.guide}</a>
+            </div>
+            <p class="release-meta">{appVersion} · {t.platform}</p>
         </div>
         <VirtualRemote lang={lang} />
     </section>
@@ -19,7 +24,6 @@ const t = copy[lang];
         <div class="container">
             <h2>{t.stepsTitle}</h2>
             <ol class="steps">{t.stepTitles.map((title, index) => <li><h3>{title}</h3><p>{t.stepBodies[index]}</p></li>)}</ol>
-            <p class="platform">{t.platform}</p>
         </div>
     </section>
     <section class="feature-section" id="features">
@@ -32,7 +36,7 @@ const t = copy[lang];
     </section>
     <section class="supported-section">
         <div class="container supported-inner">
-            <div><h2>{t.supportedTitle}</h2></div>
+            <div><h2>{t.supportedTitle}</h2><p>{t.supportedIntro}</p></div>
             <a class="button secondary" href={route(lang, 'devices')}>{t.devices}</a>
         </div>
     </section>

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { copy, otherLanguage, route, type Language } from '../lib/i18n';
+import { copy, otherLanguage, route, sitePath, type Language } from '../lib/i18n';
 interface Props { lang: Language; title: string; description?: string; page?: string }
 const { lang, title, description = copy[lang].intro, page = '' } = Astro.props;
 const t = copy[lang];
@@ -18,7 +18,7 @@ try { if (configuredSource && new URL(configuredSource).protocol === 'https:') s
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
         <meta name="theme-color" content="#ffffff" />
-        <link rel="icon" href="/images/app-icon.png" type="image/png" />
+        <link rel="icon" href={sitePath('images/app-icon.png')} type="image/png" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
@@ -30,12 +30,12 @@ try { if (configuredSource && new URL(configuredSource).protocol === 'https:') s
         <a class="skip-link" href="#main">{t.skip}</a>
         <header class="site-header">
             <div class="nav-inner">
-                <a class="brand" href={route(lang)} aria-label={t.brand}><img class="brand-icon" src="/images/app-icon.png" width="40" height="40" alt="" />{t.brand}<span>{t.tagline}</span></a>
+                <a class="brand" href={route(lang)} aria-label={t.brand}><img class="brand-icon" src={sitePath('images/app-icon.png')} width="40" height="40" alt="" />{t.brand}<span>{t.tagline}</span></a>
                 <nav aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
                     <a href={route(lang, 'guide')} aria-current={page === 'guide' ? 'page' : undefined}>{t.guide}</a>
                     <a href={route(lang, 'devices')} aria-current={page.startsWith('devices') ? 'page' : undefined}>{t.devices}</a>
                     <a class="language-switch" href={alternate} lang={lang === 'zh' ? 'en' : 'zh-CN'} aria-label={lang === 'zh' ? 'Switch to English' : '切换到中文'}><span class:list={{ current: lang === 'zh' }}>中文</span><span class="language-divider"> / </span><span class:list={{ current: lang === 'en' }}>EN</span></a>
-                    <a class="github-link" href={sourceURL ?? route(lang, 'source')} aria-label={sourceURL ? 'GitHub' : (lang === 'zh' ? '源码与构建' : 'Source & build')}><img src="/icons/brand-github.svg" width="22" height="22" alt="" /></a>
+                    <a class="github-link" href={sourceURL ?? route(lang, 'source')} aria-label={sourceURL ? 'GitHub' : (lang === 'zh' ? '源码与构建' : 'Source & build')}><img src={sitePath('icons/brand-github.svg')} width="22" height="22" alt="" /></a>
                 </nav>
             </div>
         </header>

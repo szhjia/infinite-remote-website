@@ -4,7 +4,7 @@
 
 Astro + TypeScript + 原生 CSS，中英文静态站。Node.js 22.23.4+，npm 9.6.5+；不需要后台、账号、React 或相邻仓库。
 
-GitHub 仓库为 `szhjia/infinite-remote-website`。
+GitHub 仓库为 `szhjia/infinite-remote-website`，官网托管于 [GitHub Pages](https://szhjia.github.io/infinite-remote-website/)。
 
 ## 开发与验证
 
@@ -30,7 +30,7 @@ npm run preview -- --host 127.0.0.1 --port 4323
 
 导航、语言切换、指南、源码说明与真实型号包下载保留。不包含遥控器按键演示、演示面板、麦克风、蓝牙或系统控制集成。
 
-`/zh/` 与 `/en/` 都提供首页、`guide/`、`devices/`、`devices/xiaomi-2-pro/`、`source/`。语言切换保留对应页面，根入口默认中文。默认源码链接指向 `szhjia/infinite-remote-app`，源码页提供 `v0.0.1` 安装包发布入口。
+`/zh/` 与 `/en/` 都提供首页、`guide/`、`devices/`、`devices/xiaomi-2-pro/`、`source/`。语言切换保留对应页面，根入口默认中文。首页提供 v0.0.2 DMG，并说明工作台、浮动模型和菜单栏的用法。
 
 ## 型号快照
 
@@ -46,7 +46,7 @@ python3 /absolute/path/to/remote-hub/scripts/remote_hub.py export-web --output /
 
 应用预配置 `https://raw.githubusercontent.com/szhjia/infinite-remote-hub/main/catalog.json`，官方公开源提供目录、型号 ZIP 和图片；网站快照与本地 ZIP 导入独立可用。资源发布需明确授权后提交并推送 remote-hub，这里的命令不会自动发布。
 
-默认使用公开 App 仓库地址；`PUBLIC_SOURCE_URL` 可覆盖该地址，`PUBLIC_SITE_URL` 用于实际部署域名的 canonical 链接。构建不会自动部署。
+默认使用公开 App 仓库地址，可用 `PUBLIC_SOURCE_URL` 覆盖。Pages 工作流使用站点的域名和子路径设置 `PUBLIC_SITE_URL` 与 `PUBLIC_BASE_PATH`，在 `main` 构建校验通过后发布。
 
 图标许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)，生成图片来源见 [design/asset-source.md](design/asset-source.md)。第三方组件和素材保留其原有许可证。
 

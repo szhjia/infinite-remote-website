@@ -4,7 +4,7 @@
 
 The bilingual Chinese and English static website for Infinite Remote, built with Astro, TypeScript, and native CSS. It requires Node.js 22.23.4 or later and npm 9.6.5 or later. No backend, account system, React, or sibling checkout is required.
 
-The GitHub repository is `szhjia/infinite-remote-website`.
+The GitHub repository is `szhjia/infinite-remote-website`. The public site is hosted on [GitHub Pages](https://szhjia.github.io/infinite-remote-website/).
 
 ## Develop and Verify
 
@@ -30,7 +30,7 @@ The homepage intentionally prioritizes a static reconstruction of the second ref
 
 Navigation, locale switching, guides, source information, and real model-package downloads remain functional. There is no remote-button demo, demonstration panel, microphone access, Bluetooth access, or OS-control integration.
 
-Both `/zh/` and `/en/` provide the home page, `guide/`, `devices/`, `devices/xiaomi-2-pro/`, and `source/`. Locale switching preserves the corresponding page, and the root entry defaults to Chinese. The default source link points to `szhjia/infinite-remote-app`, and the source page links to the `v0.0.1` app release.
+Both `/zh/` and `/en/` provide the home page, `guide/`, `devices/`, `devices/xiaomi-2-pro/`, and `source/`. Locale switching preserves the corresponding page, and the root entry defaults to Chinese. The home page links to the v0.0.2 DMG and describes the workbench, floating remote, and menu bar.
 
 ## Model Snapshot
 
@@ -46,7 +46,7 @@ First-launch setup can be skipped, and Settings can reopen it or manage Input Mo
 
 The app preconfigures `https://raw.githubusercontent.com/szhjia/infinite-remote-hub/main/catalog.json`, which provides the public index, model ZIPs and artwork. The website snapshot and local ZIP import work independently. Resource publication requires an explicitly authorized hub commit/push; no command here publishes automatically.
 
-The public app repository is the default source URL. `PUBLIC_SOURCE_URL` can override it; `PUBLIC_SITE_URL` adds canonical links for a deployed domain. Building never deploys the site.
+The public app repository is the default source URL. `PUBLIC_SOURCE_URL` can override it. The Pages workflow uses the site's origin and base path for `PUBLIC_SITE_URL` and `PUBLIC_BASE_PATH` and publishes after a verified build on `main`.
 
 Icon licensing is recorded in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), and generated-image sources are recorded in [design/asset-source.md](design/asset-source.md). Third-party components and artwork retain their original licenses.
 
