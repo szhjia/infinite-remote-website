@@ -1,10 +1,11 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { copy, languages, route, sitePath, type Language } from '../../../lib/i18n';
-import { models } from '../../../lib/catalog';
+import { microphoneGuide, models } from '../../../lib/catalog';
 export function getStaticPaths() { return languages.flatMap(lang => models.map(model => ({ params: { lang, id: model.id } }))); }
 const lang = Astro.params.lang as Language; const zh = lang === 'zh'; const t = copy[lang];
 const model = models.find(model => model.id === Astro.params.id)!;
+const microphone = microphoneGuide(model, lang);
 ---
 <Layout lang={lang} title={`${model.name[lang]} · ${t.brand}`} description={model.summary[lang]} page={`devices/${model.id}`}>
     <div class="document container">
@@ -12,6 +13,8 @@ const model = models.find(model => model.id === Astro.params.id)!;
         <header class="document-header"><h1>{model.name[lang]}</h1><p>{model.summary[lang]}</p></header>
         <dl class="specifications"><div><dt>{zh ? '连接方式' : 'Connection'}</dt><dd>Bluetooth</dd></div><div><dt>{zh ? '系统要求' : 'System'}</dt><dd>macOS 14+</dd></div></dl>
         <div class="device-guide-grid"><section class="prose"><h2>{t.setup}</h2><ol>{model.setup[lang].map(step => <li>{step}</li>)}</ol><a class="text-link" href={route(lang, 'guide')}>{t.guide}</a></section><section class="prose"><h2>{t.limits}</h2><ul>{model.limitations[lang].map(note => <li>{note}</li>)}</ul></section></div>
+        {microphone && <section class="prose" id="microphone"><h2>{zh ? '机身麦克风' : 'Remote microphone'}</h2>
+            {microphone.status && <p>{microphone.status}</p>}<p>{microphone.description}</p></section>}
         <section class="package-section"><h2>{zh ? '型号包与适配资料' : 'Model package & adapter reference'}</h2><p>{t.packageNote} {zh ? '可直接在应用中导入 ZIP；此文件是型号包，不是应用安装包。' : 'Import the ZIP directly in the app. This is an adapter package, not an app installer.'}</p><a class="button secondary" href={sitePath(`hub/${model.package}`)} download>{t.package}</a><details><summary>{zh ? '校验下载文件' : 'Verify the download'}</summary><p>SHA256</p><code class="checksum">{model.packageSHA256}</code></details></section>
     </div>
 </Layout>

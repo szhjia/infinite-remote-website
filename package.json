@@ -19,6 +19,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
     "typescript": "^5.9.3",
-    "@tabler/icons": "^3.36.0"
+    "@tabler/icons": "^3.36.0",
+    "sax": "1.6.1"
   }
 }

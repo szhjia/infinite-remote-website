@@ -2,14 +2,17 @@
 import Layout from '../../layouts/Layout.astro';
 import { copy, languages, route, type Language } from '../../lib/i18n';
 import { dmgURL } from '../../lib/release';
+import { microphoneGuide, models } from '../../lib/catalog';
 export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Language; const zh = lang === 'zh'; const t = copy[lang];
+const xiaomi = models.find(model => model.id === 'xiaomi-2-pro');
+const microphone = microphoneGuide(xiaomi, lang);
 const sections = zh ? [
     ['安装应用', '下载适用于 Apple 芯片的 DMG，需要 macOS 14 或更高版本。打开 DMG，将无限遥控器拖进「应用程序」再启动。引导可稍后继续，也可从设置重新打开。'],
     ['添加遥控器型号', '应用不内置真实型号。打开侧栏“资源库”，从可用订阅源添加型号，或点“导入 ZIP…”直接选择下载的 ZIP，无需先解压，也支持型号文件夹。已安装型号显示在侧栏，离线或未连接时仍可选择。'],
     ['配对与授权', '在系统设置 → 蓝牙配对对应的遥控器。先开启辅助功能。如果应用仍无法读取按键，引导会提供输入监控授权入口。按系统提示重新打开应用。如果遥控器已连接且检测通过，会直接回到引导最后一步。'],
     ['检查并保存映射', '选择侧栏型号，在工作台查看按键和当前动作。选择单击、双击或长按动作后保存。不能识别的键可先打开信号诊断检查按下、松开，再校准当前键。诊断期间不执行应用自身的动作。'],
-    ['配置 ChatGPT 听写', '将 ChatGPT 的听写快捷键设为 F5；如果“点按一次听写”已绑定回车，解除该绑定。聚焦 Codex 输入框后按住语音键，松开等待文字进入。语音键由 ChatGPT 原生接收；应用不采集遥控器自身音频，也不会因松开自动发送。'],
+    ['配置 ChatGPT 听写', '将 ChatGPT 的按住听写快捷键设为 F5。如果“点按一次听写”已绑定回车，解除该绑定。聚焦 Codex 输入框后按住语音键，松开等待转写进入草稿。'],
     ['管理订阅和更新', '设置中可添加指向 catalog.json 的 HTTPS 订阅。刷新检查目录，更新需另行点击，只接受原来源的更高 release；本地导入由本地来源维护，其他来源不能覆盖。刷新失败保留上次成功目录，移除订阅不删除已安装型号。'],
     ['官方订阅源', '应用已预配置官方公开订阅源，在资源库刷新后即可安装支持的遥控器。目录、型号包和图片独立于应用更新。也可添加其他有效订阅源或导入本地 ZIP。网站型号下载来自独立快照。'],
     ['导入与导出个人配置', '型号包与个人配置分别保存。型号更新保留用户映射和校准记录；个人配置通过“恢复默认”旁的菜单导入或导出，不使用型号 ZIP。'],
@@ -19,7 +22,7 @@ const sections = zh ? [
     ['Add a remote model', 'No real remote models are bundled. Open Library in the sidebar and add a model from a working subscription, or choose Import ZIP to select the downloaded ZIP directly. No extraction is needed; model folders also work. Installed models appear in the sidebar and remain selectable offline or disconnected.'],
     ['Pair and allow permissions', 'Pair the remote in System Settings → Bluetooth. Allow Accessibility first. If the app still cannot read button events, setup offers a separate Input Monitoring request. Reopen the app if prompted. With the remote connected and permissions ready, setup returns to the final step.'],
     ['Check and save mappings', 'Select a sidebar model and review each button and action. Choose click, double-click, or hold actions and save. For an unrecognized button, inspect press/release events in diagnostics, then calibrate it. Diagnostics pause the app’s own mapped actions.'],
-    ['Set up ChatGPT dictation', 'Set the ChatGPT dictation shortcut to F5. Remove Return from “Press once to dictate” if assigned. Focus a Codex input, hold the voice key, and release to wait for the text. ChatGPT receives the key directly. The app does not capture the remote’s audio, and release does not automatically send text.'],
+    ['Set up ChatGPT dictation', 'Set the ChatGPT hold-to-dictate shortcut to F5. Remove Return from “Press once to dictate” if assigned. Focus a Codex input, hold the voice button, then release it and wait for the transcription to appear in the draft.'],
     ['Manage subscriptions and updates', 'Settings accepts HTTPS subscription URLs pointing to catalog.json. Refresh checks the catalog; an update requires a separate click and a higher release from the original source. Local imports belong to the local source; another source cannot replace them. Failed refreshes keep the last successful catalog. Removing a subscription leaves installed models in place.'],
     ['Official subscription source', 'The public official source is preconfigured. Refresh the resource library to install supported remotes. Its catalog, packages and artwork update independently of the app. You can also add another valid subscription or import a local ZIP. Website downloads use an independent snapshot.'],
     ['Import and export configurations', 'Model resources and personal configurations are stored separately. Model updates preserve user mappings and calibration. Import or export personal configurations from the menu beside Restore defaults, rather than through a model ZIP.'],
@@ -30,7 +33,9 @@ const sections = zh ? [
     <div class="document container">
         <header class="document-header"><h1>{zh ? '安装与设置' : 'Installation & setup'}</h1><p>{zh ? '安装应用、添加型号，再配对、授权和配置按键。' : 'Install the app, add a model, then pair, allow permissions, and configure buttons.'}</p></header>
         <div class="guide-layout"><nav class="contents" aria-label={zh ? '本页目录' : 'On this page'}>{sections.map(([title], index) => <a href={`#step-${index + 1}`}>{title}</a>)}</nav>
-            <div class="prose">{sections.map(([title, description], index) => <section id={`step-${index + 1}`}><h2>{title}</h2><p>{description}</p>{index === 0 && <p><a class="text-link" href={dmgURL}>{t.download}</a> · <a class="text-link" href={route(lang, 'source')}>{t.source}</a></p>}</section>)}
+            <div class="prose">{sections.map(([title, description], index) => <section id={`step-${index + 1}`}><h2>{title}</h2><p>{description}</p>{index === 0 && <p><a class="text-link" href={dmgURL}>{t.download}</a> · <a class="text-link" href={route(lang, 'source')}>{t.source}</a></p>}
+                {index === 4 && xiaomi && microphone && <p><a class="text-link" href={route(lang, `devices/${xiaomi.id}`) + '#microphone'}>{xiaomi.name[lang]}</a> · {microphone.description}</p>}
+            </section>)}
             <section><h2>{zh ? '遇到问题时' : 'If something does not work'}</h2><p>{zh ? '先确认设备连接、当前选择和输入监控权限，再检查是否暂停或处于诊断模式。遥控器原有的系统操作可能与按键映射同时触发；暂停应用也不会阻止 ChatGPT 直接接收 F5。' : 'Check the connection, selected device, and Input Monitoring first, then pause and diagnostics states. The remote’s native system actions may run alongside button mappings. Pausing the app does not stop ChatGPT from receiving F5 directly.'}</p><p>{zh ? '个人配置保存在下方目录；旧版本迁移时会保留备份。' : 'Personal configurations are stored at the path below. Migration from older versions keeps a backup.'}</p><code class="inline-path">~/Library/Application Support/RemoteDesk/configuration.json</code><p><a class="text-link" href={route(lang, 'devices/xiaomi-2-pro')}>{t.inspect}</a></p></section>
             </div>
         </div>

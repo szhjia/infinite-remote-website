@@ -12,6 +12,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      site_url: ${{ steps.pages.outputs.base_url }}
     permissions:
       contents: read
       pages: read
@@ -40,11 +42,29 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check the current signed Sparkle feed before deployment
+        env:
+          SITE_URL: ${{ needs.build.outputs.site_url }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 30 \
+            --header 'Cache-Control: no-cache' \
+            "${SITE_URL%/}/appcast.xml?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --output "$RUNNER_TEMP/published-appcast.xml"
+          node scripts/check-appcast.mjs public/appcast.xml "$RUNNER_TEMP/published-appcast.xml"
       - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment

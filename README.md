@@ -24,13 +24,15 @@ npm run preview -- --host 127.0.0.1 --port 4323
 
 The build checks bilingual routes, assets, internal links, anchors, and the static hero contract.
 
+For an app release, update the version and build in `src/lib/release.ts` and copy the signed Sparkle feed into `public/appcast.xml` byte for byte. The offline build verifies the feed signature and checks the version, build, release link and DMG URL against the website. Immediately before deployment, Pages fetches and verifies the currently published feed. Deployment requires the website build number to be at least the highest published Sparkle build.
+
 ## Current Visual Scope
 
 The homepage intentionally prioritizes a static reconstruction of the second reference design, with copy on the left and the product on the right. See [design/notes.md](design/notes.md) for details. The silver remote is an unbranded virtual product rendering based on the original project's hand-drawn silhouette and button topology; icons come from Tabler.
 
 Navigation, locale switching, guides, source information, and real model-package downloads remain functional. There is no remote-button demo, demonstration panel, microphone access, Bluetooth access, or OS-control integration.
 
-Both `/zh/` and `/en/` provide the home page, `guide/`, `devices/`, `devices/xiaomi-2-pro/`, and `source/`. Locale switching preserves the corresponding page, and the root entry defaults to Chinese. The home page links to the v0.0.3 DMG and describes the workbench, floating remote, and menu bar.
+Both `/zh/` and `/en/` provide the home page, `guide/`, `devices/`, `devices/xiaomi-2-pro/`, and `source/`. Locale switching preserves the corresponding page, and the root entry defaults to Chinese. The home page links to the v0.0.4 DMG and describes the workbench, floating remote, and menu bar.
 
 ## Model Snapshot
 
