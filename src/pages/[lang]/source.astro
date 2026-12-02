@@ -14,7 +14,7 @@ try { if (configuredSource && new URL(configuredSource).protocol === 'https:') s
         <div class="prose">
             <section>
                 <h2>{zh ? '下载应用' : 'Download the app'}</h2>
-                <p>{t.platform}{zh ? '。安装包使用 Apple Development 证书签名，尚未经过 Apple 公证。' : '. The app is signed with an Apple Development certificate and has not been Apple-notarized.'}</p>
+                <p>{t.platform}{zh ? '。' : '. '}{t.releaseSigning}</p>
                 <a class="button" href={dmgURL}>{t.download} · {appVersion}</a>
                 <p><a class="text-link" href={releaseURL}>{zh ? '发布说明和校验文件' : 'Release notes and checksums'}</a>{sourceURL && <> · <a class="text-link" href={sourceURL}>{t.seeSource}</a></>}</p>
             </section>
