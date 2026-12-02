@@ -32,7 +32,7 @@ The homepage intentionally prioritizes a static reconstruction of the second ref
 
 Navigation, locale switching, guides, source information, and real model-package downloads remain functional. There is no remote-button demo, demonstration panel, microphone access, Bluetooth access, or OS-control integration.
 
-Both `/zh/` and `/en/` provide the home page, `guide/`, `devices/`, `devices/xiaomi-2-pro/`, and `source/`. Locale switching preserves the corresponding page, and the root entry defaults to Chinese. The home page links to the v0.0.4 DMG and describes the workbench, floating remote, and menu bar.
+Both `/zh/` and `/en/` provide the home page, `guide/`, `devices/`, `devices/xiaomi-2-pro/`, and `source/`. Locale switching preserves the corresponding page, and the root entry defaults to Chinese. The home page links to the current DMG and describes the workbench, floating remote, and menu bar.
 
 ## Model Snapshot
 
